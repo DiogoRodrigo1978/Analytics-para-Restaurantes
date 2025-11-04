@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurant Analytics</title>
+  <style>
+    /* Esconder marca d'água do MiniMax Agent */
+    [class*="watermark"], 
+    [class*="attribution"], 
+    [class*="minimax"], 
+    .watermark, 
+    .attribution,
+    [id*="watermark"],
+    [id*="attribution"],
+    [id*="minimax"],
+    div[style*="position: fixed"],
+    div[style*="position: absolute"]:has-text("Created by MiniMax"),
+    div[style*="position: absolute"]:has-text("MiniMax"),
+    div[style*="position: fixed"]:has-text("Created by MiniMax"),
+    div[style*="position: fixed"]:has-text("MiniMax") {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    /* Esconder qualquer elemento que contenha texto relacionado à marca d'água */
+    *:has-text("Created by MiniMax Agent"),
+    *:has-text("MiniMax"),
+    *:has-text("by MiniMax") {
+      display: none !important;
+      visibility: hidden !important;
+    }
+
+    /* Esconder usando seletor de atributo */
+    [class*="minimax-agent"],
+    [class*="minimax-agent"], 
+    [id*="minimax-agent"],
+    [data-*="minimax-agent"] {
+      display: none !important;
+      visibility: hidden !important;
+    }
+
+    /* Esconder marcas d'água em posições específicas */
+    div[style*="bottom"], 
+    div[style*="right"][style*="position: fixed"],
+    div[style*="right"][style*="position: absolute"] {
+      display: none !important;
+      visibility: hidden !important;
+    }
+
+    /* CSS específico para elementos com padrões de marca d'água */
+    .react-grid-layout + div[class*=""],
+    .react-grid-layout + div:not([class]) {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+  
+  <script>
+    // JavaScript para remover marca d'água se CSS não funcionar
+    document.addEventListener('DOMContentLoaded', function() {
+      // Função para remover marcas d'água
+      function removeWatermarks() {
+        // Selecionar elementos que podem conter marcas d'água
+        const selectors = [
+          '[class*="watermark"]',
+          '[class*="attribution"]', 
+          '[class*="minimax"]',
+          '[id*="watermark"]',
+          '[id*="attribution"]',
+          '[id*="minimax"]',
+          'div[style*="position: fixed"]',
+          'div[style*="position: absolute"]'
+        ];
+        
+        selectors.forEach(selector => {
+          const elements = document.querySelectorAll(selector);
+          elements.forEach(el => {
+            const text = el.textContent || el.innerText || '';
+            if (text.includes('Created by MiniMax') || 
+                text.includes('MiniMax') || 
+                text.includes('by MiniMax')) {
+              el.remove();
+            }
+          });
+        });
+        
+        // Observar mutações para remover novos elementos
+        const observer = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            mutation.addedNodes.forEach(function(node) {
+              if (node.nodeType === 1) { // Elemento
+                const text = node.textContent || '';
+                if (text.includes('Created by MiniMax') || 
+                    text.includes('MiniMax') || 
+                    text.includes('by MiniMax')) {
+                  node.remove();
+                }
+              }
+            });
+          });
+        });
+        
+        observer.observe(document.body, {
+          childList: true,
+          subtree: true
+        });
+      }
+      
+      // Executar a função
+      setTimeout(removeWatermarks, 100);
+      setTimeout(removeWatermarks, 1000);
+      setTimeout(removeWatermarks, 3000);
+      
+      // Executar a cada 5 segundos
+      setInterval(removeWatermarks, 5000);
+    });
+  </script>
+</body>
+
+</html>
