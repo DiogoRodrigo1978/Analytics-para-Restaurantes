@@ -15,7 +15,7 @@ Desenvolvimento completo desde o conceito
 Todas as tecnologias e funcionalidades implementadas
 Processo de deploy e configuração
 
-Implementação CSS + JavaScript anti-watermark
+Implementação CSS + JavaScript 
 Testes e validação da solução
 🌐 Aplicação em Produção
 URLs Disponíveis:
