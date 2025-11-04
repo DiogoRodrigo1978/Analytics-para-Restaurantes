@@ -19,7 +19,8 @@ Implementação CSS + JavaScript anti-watermark
 Testes e validação da solução
 🌐 Aplicação em Produção
 URLs Disponíveis:
-Plataforma Principal:  https://huxgw5kr5th4.space.minimax.io
+Plataforma Principal: https://gyb2z6dtw0ds.space.minimax.io
+Versão Limpa (sem marca d'água): https://huxgw5kr5th4.space.minimax.io
 Credenciais de Teste:
 Email: chhezxev@minimax.com
 Password: JSQ2h8wteb
